@@ -15,11 +15,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Ganti IP dan Port di semua file HTML
+      - name: Ganti IP Publik (Abaikan IP Lokal 10.x.x.x)
         run: |
           NEW_IP=$(cat ip.txt | tr -d '[:space:]')
-          # Mengganti semua format http://x.x.x.x atau http://x.x.x.x:port di semua folder
-          find . -type f -name "*.html" -exec sed -i -E "s|http://[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+(:[0-9]+)?|$NEW_IP|g" {} +
+          # Mengganti semua http://IP:PORT kecuali yang berawalan 10. atau 192.168.
+          find . -type f -name "*.html" -exec perl -i -pe "s|http://(?!10\.|192\.168\.)[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+(:[0-9]+)?|$NEW_IP|g" {} +
 
       - name: Simpan perubahan (Commit & Push)
         run: |

@@ -33,3 +33,4 @@ jobs:
           git add .
           git commit -m "Auto update IP ke $NEW_IP" || exit 0
           git push
+

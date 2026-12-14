@@ -18,8 +18,13 @@ jobs:
       - name: Ganti IP hanya di folder terdaftar
         run: |
           NEW_IP=$(cat ip.txt | tr -d '[:space:]')
-          # Ganti nama_folder_1 s/d nama_folder_5 dengan nama asli folder kamu (pisahkan dengan spasi)
-          find JKTMD LBSMD -type f -name "*.html" -exec perl -i -pe "s|http://(?!10\.|192\.168\.)[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+(:[0-9]+)?|$NEW_IP|g" {} +
+          
+          # Tambahkan http:// otomatis jika di ip.txt belum ada http://
+          if [[ ! "$NEW_IP" =~ ^http ]]; then
+            NEW_IP="http://$NEW_IP"
+          fi
+
+          find JKTMD LBSMD -type f -iname "index.html" -exec perl -i -pe "s|http://(?!10\.|192\.168\.)[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+(:[0-9]+)?|$NEW_IP|g" {} +
 
       - name: Simpan perubahan (Commit & Push)
         run: |

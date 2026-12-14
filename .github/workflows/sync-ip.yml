@@ -17,14 +17,14 @@ jobs:
 
       - name: Ganti IP hanya di folder terdaftar
         run: |
-          NEW_IP=$(cat ip.txt | tr -d '[:space:]')
+          RAW_IP=$(cat ip.txt | tr -d '[:space:]')
           
-          # Tambahkan http:// otomatis jika di ip.txt belum ada http://
-          if [[ ! "$NEW_IP" =~ ^http ]]; then
-            NEW_IP="http://$NEW_IP"
+          if [[ ! "$RAW_IP" =~ ^http ]]; then
+            RAW_IP="http://$RAW_IP"
           fi
 
-          find JKTMD LBSMD -type f -iname "index.html" -exec perl -i -pe "s|http://(?!10\.|192\.168\.)[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+(:[0-9]+)?|$NEW_IP|g" {} +
+          export NEW_IP="$RAW_IP"
+          find JKTMD LBSMD -type f -iname "index.html" -exec perl -i -pe 's|http://(?!10\.|192\.168\.)[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+(:[0-9]+)?|$ENV{NEW_IP}|g' {} +
 
       - name: Simpan perubahan (Commit & Push)
         run: |
@@ -33,3 +33,4 @@ jobs:
           git add .
           git commit -m "Auto update IP ke $NEW_IP" || exit 0
           git push
+

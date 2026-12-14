@@ -1,0 +1,30 @@
+name: Sync IP ke Semua Folder
+
+on:
+  push:
+    paths:
+      - 'ip.txt'
+
+permissions:
+  contents: write
+
+jobs:
+  update-ip:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Ganti IP dan Port di semua file HTML
+        run: |
+          NEW_IP=$(cat ip.txt | tr -d '[:space:]')
+          # Mengganti semua format http://x.x.x.x atau http://x.x.x.x:port di semua folder
+          find . -type f -name "*.html" -exec sed -i -E "s|http://[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+(:[0-9]+)?|$NEW_IP|g" {} +
+
+      - name: Simpan perubahan (Commit & Push)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+          git add .
+          git commit -m "Auto update IP ke $NEW_IP" || exit 0
+          git push

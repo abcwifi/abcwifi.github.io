@@ -1,4 +1,4 @@
-name: Sync IP ke Semua Folder
+name: Sync IP ke Folder Terdaftar
 
 on:
   push:
@@ -15,11 +15,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Ganti IP Publik (Abaikan IP Lokal 10.x.x.x)
+      - name: Ganti IP hanya di folder terdaftar
         run: |
           NEW_IP=$(cat ip.txt | tr -d '[:space:]')
-          # Mengganti semua http://IP:PORT kecuali yang berawalan 10. atau 192.168.
-          find . -type f -name "*.html" -exec perl -i -pe "s|http://(?!10\.|192\.168\.)[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+(:[0-9]+)?|$NEW_IP|g" {} +
+          # Ganti nama_folder_1 s/d nama_folder_5 dengan nama asli folder kamu (pisahkan dengan spasi)
+          find JKTMD LBSMD -type f -name "*.html" -exec perl -i -pe "s|http://(?!10\.|192\.168\.)[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+(:[0-9]+)?|$NEW_IP|g" {} +
 
       - name: Simpan perubahan (Commit & Push)
         run: |

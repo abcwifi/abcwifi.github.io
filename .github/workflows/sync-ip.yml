@@ -24,7 +24,7 @@ jobs:
           fi
 
           export NEW_IP="$RAW_IP"
-          find JKTMD LBSMD -type f -iname "index.html" -exec perl -i -pe 's|http://(?!10\.|192\.168\.)[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+(:[0-9]+)?|$ENV{NEW_IP}|g' {} +
+          find JKTMD LBSMD -type f -iname "index.html" -exec perl -i -pe 's|http://[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+(:[0-9]+)?|$ENV{NEW_IP}|g' {} +
 
       - name: Simpan perubahan (Commit & Push)
         run: |
@@ -33,4 +33,3 @@ jobs:
           git add .
           git commit -m "Auto update IP ke $NEW_IP" || exit 0
           git push
-

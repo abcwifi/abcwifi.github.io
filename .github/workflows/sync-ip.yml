@@ -24,7 +24,7 @@ jobs:
           fi
 
           export NEW_IP="$RAW_IP"
-          find JKTMD LBSMD -type f -iname "index.html" -exec perl -i -pe 's|http://[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+(:[0-9]+)?|$ENV{NEW_IP}|g' {} +
+          find JKTMD LBSMD JKTS312 LBSBIL LBSS312 LBSS324 LBSS345 LBSS356 LBSS367 syahdan zirer v-hotspot -type f -iname "index.html" -exec perl -i -pe 's|http://[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+(:[0-9]+)?|$ENV{NEW_IP}|g' {} +
 
       - name: Simpan perubahan (Commit & Push)
         run: |
